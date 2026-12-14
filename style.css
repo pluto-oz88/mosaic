@@ -1,0 +1,167 @@
+.container {
+  --s: 130px; /* image size */
+  --g: 10px; /* gap */
+  --d: 20px; /* control the randomness */
+
+  --_r: , -1 * var(--d), var(--d);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--s), 1fr));
+  gap: var(--g);
+  margin: calc(2 * var(--d));
+  container-type: inline-size;
+  @supports not (border-shape: inset(0)) {
+    filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)
+      drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000);
+  }
+}
+
+img {
+  width: calc(100% + 2 * var(--d));
+  aspect-ratio: 1;
+  margin-block: calc(-1 * var(--d));
+  place-self: center;
+  box-sizing: border-box;
+  --n: round(down, (100cqw + var(--g))/ (var(--s) + var(--g)));
+  --m: round(up, sibling-count() / var(--n));
+  --y: round(down, (sibling-index() - 1) / var(--n));
+  --x: mod(sibling-index() - 1, var(--n));
+  --p: polygon(
+    calc(000% + var(--d) + random(ident(--x var(--x) var(--y)) var(--_r)))
+      calc(000% + var(--d) + random(ident(--y var(--x) var(--y)) var(--_r))),
+    calc(
+        100% - var(--d) +
+          random(ident(--x calc(var(--x) + 1) var(--y)) var(--_r))
+      )
+      calc(
+        000% + var(--d) +
+          random(ident(--y calc(var(--x) + 1) var(--y)) var(--_r))
+      ),
+    calc(
+        100% - var(--d) +
+          random(ident(--x calc(var(--x) + 1) calc(var(--y) + 1)) var(--_r))
+      )
+      calc(
+        100% - var(--d) +
+          random(ident(--y calc(var(--x) + 1) calc(var(--y) + 1)) var(--_r))
+      ),
+    calc(
+        000% + var(--d) +
+          random(ident(--x var(--x) calc(var(--y) + 1)) var(--_r))
+      )
+      calc(
+        100% - var(--d) +
+          random(ident(--y var(--x) calc(var(--y) + 1)) var(--_r))
+      )
+  );
+  @supports (not (animation-name: ident("a"))) and (anchor-name: --_x(1, 1)) and
+    (opacity: if(style(0 = 0): 0;)) {
+    --p: polygon(
+      calc(000% + var(--d) + random(--_x(var(--x), var(--y)) var(--_r)))
+        calc(000% + var(--d) + random(--_y(var(--x), var(--y)) var(--_r))),
+      calc(
+          100% - var(--d) + random(--_x(calc(var(--x) + 1), var(--y)) var(--_r))
+        )
+        calc(
+          000% + var(--d) + random(--_y(calc(var(--x) + 1), var(--y)) var(--_r))
+        ),
+      calc(
+          100% - var(--d) +
+            random(--_x(calc(var(--x) + 1), calc(var(--y) + 1)) var(--_r))
+        )
+        calc(
+          100% - var(--d) +
+            random(--_y(calc(var(--x) + 1), calc(var(--y) + 1)) var(--_r))
+        ),
+      calc(
+          000% + var(--d) + random(--_x(var(--x), calc(var(--y) + 1)) var(--_r))
+        )
+        calc(
+          100% - var(--d) + random(--_y(var(--x), calc(var(--y) + 1)) var(--_r))
+        )
+    );
+  }
+  @supports (not (animation-name: ident("a"))) and
+    (not (anchor-name: --_x(1, 1))) {
+    --p: polygon(
+      calc(
+          000% + var(--d) +
+            random(fixed calc(mod(var(--x) + var(--y), 3) / 3) var(--_r))
+        )
+        calc(
+          000% + var(--d) +
+            random(fixed calc(mod(var(--x) + var(--y), 3) / 3) var(--_r))
+        ),
+      calc(
+          100% - var(--d) +
+            random(fixed calc(mod(var(--x) + 1 + var(--y), 3) / 3) var(--_r))
+        )
+        calc(
+          000% + var(--d) +
+            random(fixed calc(mod(var(--x) + 1 + var(--y), 3) / 3) var(--_r))
+        ),
+      calc(
+          100% - var(--d) +
+            random(
+              fixed calc(mod(var(--x) + 1 + var(--y) + 1, 3) / 3) var(--_r)
+            )
+        )
+        calc(
+          100% - var(--d) +
+            random(
+              fixed calc(mod(var(--x) + 1 + var(--y) + 1, 3) / 3) var(--_r)
+            )
+        ),
+      calc(
+          000% + var(--d) +
+            random(fixed calc(mod(var(--x) + var(--y) + 1, 3) / 3) var(--_r))
+        )
+        calc(
+          100% - var(--d) +
+            random(fixed calc(mod(var(--x) + var(--y) + 1, 3) / 3) var(--_r))
+        )
+    );
+  }
+  @supports not (opacity: random(0, 1)) {
+    width: 100%;
+    margin: 0;
+  }
+  @supports (border-shape: inset(0)) {
+    border-shape: var(--p);
+    border: 3px solid;
+  }
+  @supports not (border-shape: inset(0)) {
+    clip-path: var(--p);
+  }
+}
+
+@function --_x(--i, --j) {
+  result: if(
+    style((mod(var(--i), 3) = 0) and (mod(var(--j), 3) = 0)): --x0;
+      style((mod(var(--i), 3) = 0) and (mod(var(--j), 3) = 1)): --x1;
+      style((mod(var(--i), 3) = 0) and (mod(var(--j), 3) = 2)): --x2;
+      style((mod(var(--i), 3) = 1) and (mod(var(--j), 3) = 0)): --x3;
+      style((mod(var(--i), 3) = 1) and (mod(var(--j), 3) = 1)): --x4;
+      style((mod(var(--i), 3) = 1) and (mod(var(--j), 3) = 2)): --x5;
+      style((mod(var(--i), 3) = 2) and (mod(var(--j), 3) = 0)): --x6;
+      style((mod(var(--i), 3) = 2) and (mod(var(--j), 3) = 1)): --x7;
+      style((mod(var(--i), 3) = 2) and (mod(var(--j), 3) = 2)): --x8;
+  );
+}
+@function --_y(--i, --j) {
+  result: if(
+    style((mod(var(--i), 3) = 0) and (mod(var(--j), 3) = 0)): --y0;
+      style((mod(var(--i), 3) = 0) and (mod(var(--j), 3) = 1)): --y1;
+      style((mod(var(--i), 3) = 0) and (mod(var(--j), 3) = 2)): --y2;
+      style((mod(var(--i), 3) = 1) and (mod(var(--j), 3) = 0)): --y3;
+      style((mod(var(--i), 3) = 1) and (mod(var(--j), 3) = 1)): --y4;
+      style((mod(var(--i), 3) = 1) and (mod(var(--j), 3) = 2)): --y5;
+      style((mod(var(--i), 3) = 2) and (mod(var(--j), 3) = 0)): --y6;
+      style((mod(var(--i), 3) = 2) and (mod(var(--j), 3) = 1)): --y7;
+      style((mod(var(--i), 3) = 2) and (mod(var(--j), 3) = 2)): --y8;
+  );
+}
+
+html {
+  min-height: 100%;
+  background: repeating-linear-gradient(45deg, #0000 0 15px, #ebe8d5 0 30px);
+}
